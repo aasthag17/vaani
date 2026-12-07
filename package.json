@@ -1,0 +1,3 @@
+{ "name": "vaani", "version": "0.1.0", "private": true, "type": "module",
+  "description": "Vaani – multilingual audio transcription showcase (runs in the browser)",
+  "scripts": { "test": "node tests.mjs", "start": "npx serve ." } }

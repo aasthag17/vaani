@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b5bf0">
+  <title>Vaani – Transcribe audio in any language</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <strong class="logo">Vaani</strong>
+    <nav aria-label="Main">
+      <a href="#main">New transcription</a>
+      <a href="#quality">Quality</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </header>
+  <div class="banner" role="status"><strong>Showcase</strong> — runs entirely in your browser; files never leave your device. Transcripts are simulated unless you switch on real on-device transcription.</div>
+
+  <main id="main">
+    <section class="hero">
+      <p class="pill">Live showcase · 45+ languages</p>
+      <h1>Every language, transcribed.</h1>
+      <p>Upload or record audio and get a time-stamped transcript with a confidence score on every result.</p>
+    </section>
+
+    <div class="grid">
+      <div>
+        <section class="card">
+          <label class="switch"><input type="checkbox" id="real"> Real transcription on this device <small>(downloads an open-source model once)</small></label>
+        </section>
+
+        <section class="card">
+          <h2><span>1</span> Add your audio</h2>
+          <div class="tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-tab="upload">Upload</button>
+            <button role="tab" aria-selected="false" data-tab="record">Record</button>
+          </div>
+          <div id="tab-upload">
+            <input type="file" id="file" accept="audio/*,video/mp4">
+            <p class="hint">MP3 · WAV · M4A · MP4 · OGG · FLAC</p>
+          </div>
+          <div id="tab-record" hidden>
+            <button id="rec" class="btn">● Start recording</button>
+            <span id="recStatus" class="hint"></span>
+          </div>
+          <audio id="player" controls hidden></audio>
+        </section>
+
+        <section class="card">
+          <h2><span>2</span> Which language is spoken?</h2>
+          <select id="lang" disabled></select>
+        </section>
+
+        <section class="card" id="quality">
+          <h2><span>3</span> Choose the quality</h2>
+          <div id="engines" class="engines"></div>
+        </section>
+
+        <section class="card" id="result" hidden>
+          <h2>Transcript <span id="score" class="pill"></span></h2>
+          <input id="search" type="search" placeholder="Search transcript">
+          <ol id="lines" class="lines"></ol>
+          <div class="row">
+            <button class="btn" data-export="txt">TXT</button>
+            <button class="btn" data-export="srt">SRT</button>
+            <button class="btn" data-export="vtt">VTT</button>
+            <button class="btn" data-export="json">JSON</button>
+            <button class="btn ghost" id="human">Request human check</button>
+          </div>
+          <p id="humanStatus" class="hint"></p>
+        </section>
+      </div>
+
+      <aside class="card summary">
+        <h3>Your transcription</h3>
+        <p id="sumText">Add an audio file to see the price.</p>
+        <div class="total"><span>Estimated cost</span><strong id="cost">—</strong></div>
+        <button id="go" class="btn primary" disabled>Add audio to begin</button>
+        <ul class="hint">
+          <li>Audio is never uploaded in this showcase.</li>
+          <li>Not sure it’s right? Request a human check.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section id="pricing" class="card">
+      <h2>Pay only for what you use</h2>
+      <p>No subscription. Price per minute depends on language and engine; a human check is added per minute only when requested.</p>
+    </section>
+  </main>
+  <footer>© 2026 Vaani · Showcase project</footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
